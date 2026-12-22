@@ -25,6 +25,12 @@
 | 九 | [政治、家政、修辞与诗学](./book/Aristotle_Vol09_Politics_Poetics_PublicDomain.pdf) | 396 | [main_vol09.tex](./book/main_vol09.tex) |
 | 十 | [雅典政制、残篇与古代注疏精选](./book/Aristotle_Vol10_AthPol_Fragments_PublicDomain.pdf) | 363 | [main_vol10.tex](./book/main_vol10.tex) |
 
+如需一次下载全部 PDF 和源码，可运行以下命令。合订本和十个分卷均保存在 `Aristotle_Opera_Omnia_CN/book/` 目录中。
+
+```shell
+git clone --depth 1 https://github.com/wcz233/Aristotle_Opera_Omnia_CN.git
+```
+
 ## 底本和译注
 
 本项目以普鲁士皇家科学院贝克尔版（Immanuel Bekker，1831–1870）为主要底本，参校历史校勘本与《古代希腊语亚里士多德评注集成》（CAG）。译文直接依据古希腊语和拉丁语原典，不参阅既有中文译本。正文边注保留贝克尔页栏行号，方便与原典对读。
@@ -35,20 +41,23 @@
 
 - [正文与卷首](./book/public_chapters/)按卷、篇和翻译单元组织。[合订本入口](./book/main_public_domain.tex)给出完整编次。
 - [排版宏](./book/macros/)控制字体、边注与跨篇互引。[TikZ 插图](./book/figures/)涵盖逻辑、物理、生物、力学与伦理学。
-- [数据表](./book/data/)收录术语、专名、物种和跨篇引用。[编校脚本](./book/scripts/)用于语料切分、生成入口和审计，部分功能依赖本地原典档案与分块清单。编译现有书稿无需运行这些脚本。
+- [数据表](./book/data/)收录术语、专名、物种和跨篇引用。[编校脚本](./book/scripts/)用于语料切分、生成入口和审计。脚本中的 `ROOT` 指向编者本机目录，使用前请核对路径。部分功能还依赖本地原典档案与分块清单。编译现有书稿无需运行这些脚本。
 
 在 Windows 上安装含 CTeX 和 TikZ 的 TeX Live，并准备宋体、黑体、楷体、仿宋、Libertinus Serif 和 Gentium Plus。字体设置见 [ariststyle.tex](./book/macros/ariststyle.tex)。
 
-在仓库根目录打开 PowerShell，运行两轮 XeLaTeX，生成目录和交叉引用。
+在仓库根目录打开 PowerShell。首次编译合订本时，运行三轮 XeLaTeX，使目录、页码和交叉引用稳定。
 
 ```powershell
 Set-Location book
 New-Item -ItemType Directory -Force -Path tmp_build | Out-Null
-xelatex -interaction=nonstopmode -halt-on-error -output-directory=tmp_build main_public_domain.tex
-xelatex -interaction=nonstopmode -halt-on-error -output-directory=tmp_build main_public_domain.tex
+$entry = 'main_public_domain.tex'
+foreach ($pass in 1..3) {
+    xelatex -interaction=nonstopmode -halt-on-error -output-directory=tmp_build $entry
+    if ($LASTEXITCODE -ne 0) { throw "第 $pass 轮编译失败，请检查 tmp_build 中的日志。" }
+}
 ```
 
-合订本输出到 `book/tmp_build/main_public_domain.pdf`。编译单卷时，将两条命令末尾的 `main_public_domain.tex` 换成表中对应的入口文件。
+合订本输出到 `book/tmp_build/main_public_domain.pdf`。编译单卷时，将 `$entry` 设为表中对应的入口文件名，例如 `main_vol01.tex`。
 
 ## 许可证
 
