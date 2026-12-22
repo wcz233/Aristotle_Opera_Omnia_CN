@@ -1,0 +1,44 @@
+% =============================================================================
+% book/figures/vol08_ethics/ethics_figs.tex
+% 第八卷《尼各马可伦理学》自主原创 TikZ 示意图库
+% =============================================================================
+
+% 图 8.1：《尼各马可伦理学》卷五第 3--4 章分配公正（几何比例）与矫正公正（算术比例）
+\newcommand{\figENJustice}{%
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[aristdiag]
+  % 左：分配公正（几何比例 A:B = C:D）
+  \begin{scope}[xshift=0cm]
+    \node[font=\small\bfseries, text=aristnavy] at (2.1,2.6) {分配公正（几何比例）};
+    \draw[accentline, |-|] (0,1.7) -- (2.4,1.7) node[midway, above, font=\footnotesize] {人 $\gA$ 的功绩};
+    \draw[accentline, |-|] (0,1.0) -- (1.2,1.0) node[midway, above, font=\footnotesize] {人 $\gB$ 的功绩};
+    \draw[tealline, |-|] (2.9,1.7) -- (4.5,1.7) node[midway, above, font=\footnotesize] {份额 $\gC$};
+    \draw[tealline, |-|] (2.9,1.0) -- (3.7,1.0) node[midway, above, font=\footnotesize] {份额 $\gD$};
+    \node[font=\footnotesize] at (2.1,0.2) {$\gA \gratio \gB \gprop \gC \gratio \gD$，因此 $(\gA+\gC) \gratio (\gB+\gD) \gprop \gA \gratio \gB$};
+  \end{scope}
+
+  % 右：矫正公正（算术等差中项）
+  \begin{scope}[xshift=6.8cm]
+    \node[font=\small\bfseries, text=aristnavy] at (2.4,2.6) {矫正公正（算术中项）};
+    % AA' (过长), BB' (标准中项), CC' (过短)
+    \draw[accentline, |-|] (0,1.8) -- (4.2,1.8);
+    \node[left, font=\footnotesize] at (0,1.8) {$\gA$};
+    \node[right, font=\footnotesize] at (4.2,1.8) {$\gA'$};
+    \draw[auxline] (3.0,2.05) -- (3.0,0.55);
+    \node[above, font=\scriptsize, text=aristcrimson] at (3.6,1.82) {多得 $\gE\gA'$};
+
+    \draw[tealline, |-|] (0,1.2) -- (3.0,1.2);
+    \node[left, font=\footnotesize] at (0,1.2) {$\gB$};
+    \node[right, font=\footnotesize] at (3.0,1.2) {$\gB'$};
+
+    \draw[accentline, |-|] (0,0.6) -- (1.8,0.6);
+    \node[left, font=\footnotesize] at (0,0.6) {$\gC$};
+    \node[right, font=\footnotesize] at (1.8,0.6) {$\gC'$};
+    \draw[->, aristcrimson, line width=0.8pt] (3.6,1.68) to[bend left=25] node[right, font=\scriptsize] {截多补少} (2.4,0.68);
+    \node[font=\footnotesize] at (2.4,0.05) {裁去超出中项的部分 $\gE\gA'$，补足不足的部分 $\gC'\gD$};
+  \end{scope}
+\end{tikzpicture}
+\caption{《尼各马可伦理学》卷五第 3--4 章几何比例分配公正与算术比例矫正公正示意图}
+\end{figure}%
+}

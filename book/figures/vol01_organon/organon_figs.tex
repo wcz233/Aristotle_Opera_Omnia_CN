@@ -1,0 +1,98 @@
+% =============================================================================
+% book/figures/vol01_organon/organon_figs.tex
+% 第一卷《工具论》自主原创 TikZ 逻辑示意图库
+% =============================================================================
+
+% 图 1.1：《范畴篇》第 2 章“四分本体格”（Ontological Square）
+\newcommand{\figCatOntoSquare}{%
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[aristdiag, node distance=1.4cm and 2.2cm]
+  \node[logicbox, minimum width=4.8cm, minimum height=1.7cm] (s1) at (0,2.4)
+    {\textbf{第二实体（普遍实体）}\\{\footnotesize 述说某主体，不存在于主体之中}\\{\footnotesize 例：人、动物（\grk{ἄνθρωπος, ζῷον}）}};
+  \node[logicbox, minimum width=4.8cm, minimum height=1.7cm] (a1) at (6.6,2.4)
+    {\textbf{普遍偶性}\\{\footnotesize 既述说某主体，又存在于主体之中}\\{\footnotesize 例：知识、颜色（\grk{ἐπιστήμη, χρῶμα}）}};
+  \node[logicbox, minimum width=4.8cm, minimum height=1.7cm, fill=aristcagbg, draw=aristbronze] (s0) at (0,0)
+    {\textbf{第一实体（个别实体）}\\{\footnotesize 既不述说主体，也不存在于主体之中}\\{\footnotesize 例：这一个人、这一匹马}};
+  \node[logicbox, minimum width=4.8cm, minimum height=1.7cm] (a0) at (6.6,0)
+    {\textbf{个别偶性}\\{\footnotesize 不述说主体，但存在于主体之中}\\{\footnotesize 例：某人的语法知识、某物的这一白色}};
+
+  \draw[->, accentline] (s0) -- node[left, font=\footnotesize] {被述说（属种）} (s1);
+  \draw[->, accentline] (a0) -- node[right, font=\footnotesize] {被述说（属种）} (a1);
+  \draw[->, tealline] (a0) -- node[below, font=\footnotesize] {存在于主体之中} (s0);
+  \draw[->, tealline, dashed] (a1) -- node[above, font=\footnotesize] {依附于实体} (s1);
+\end{tikzpicture}
+\caption{《范畴篇》第 2 章四分本体格（\grk{καθ' ὑποκειμένου} 与 \grk{ἐν ὑποκειμένῳ}）}
+\end{figure}%
+}
+
+% 图 1.2：《解释篇》第 7 章逻辑对当方阵（Square of Opposition）
+\newcommand{\figIntSquare}{%
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[aristdiag]
+  \node[logicbox, minimum width=3.8cm, minimum height=1.35cm] (A) at (0,3.8)
+    {\textbf{全称肯定（$\term{A}$）}\\{\footnotesize 所有人都是白的（\grk{πᾶς ἄνθρωπος λευκός}）}};
+  \node[logicbox, minimum width=3.8cm, minimum height=1.35cm] (E) at (6.8,3.8)
+    {\textbf{全称否定（$\term{E}$）}\\{\footnotesize 没有人是白的（\grk{οὐδεὶς ἄνθρωπος λευκός}）}};
+  \node[logicbox, minimum width=3.8cm, minimum height=1.35cm] (I) at (0,0)
+    {\textbf{特称肯定（$\term{I}$）}\\{\footnotesize 有些人是白的（\grk{τίς ἄνθρωπος λευκός}）}};
+  \node[logicbox, minimum width=3.8cm, minimum height=1.35cm] (O) at (6.8,0)
+    {\textbf{特称否定（$\term{O}$）}\\{\footnotesize 并非所有人都是白的（\grk{οὐ πᾶς ἄνθρωπος λευκός}）}};
+
+  \draw[<->, accentline] (A) -- node[above, font=\footnotesize] {反对关系（\grk{ἐναντία}，不可同真）} (E);
+  \draw[<->, auxline] (I) -- node[below, font=\footnotesize] {下反对关系（不可同假）} (O);
+  \draw[->, tealline] (A) -- node[left, font=\footnotesize, align=right] {差等\\（蕴涵）} (I);
+  \draw[->, tealline] (E) -- node[right, font=\footnotesize, align=left] {差等\\（蕴涵）} (O);
+  \draw[<->, line width=0.95pt, aristcrimson] (A) -- (O);
+  \draw[<->, line width=0.95pt, aristcrimson] (E) -- (I);
+  \node[fill=white, inner sep=2pt, font=\footnotesize\bfseries, text=aristcrimson] at (3.4,1.9) {矛盾关系（\grk{ἀντίφασις}，必一真一假）};
+\end{tikzpicture}
+\caption{《解释篇》第 7 章命题对当方阵}
+\end{figure}%
+}
+
+% 图 1.3：《前分析篇》卷一第 4--6 章三段论三格词项谓述关系图（忠实原典“属于”方向）
+\newcommand{\figAPrThreeFigures}{%
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[aristdiag]
+  % 第一格
+  \begin{scope}[xshift=0cm]
+    \node[font=\small\bfseries, text=aristnavy] at (0,2.9) {第一格（\grk{πρῶτον σχῆμα}）};
+    \node[termnode] (A1) at (0,2.1) {$\term{A}$};
+    \node[termnode] (B1) at (0,1.05) {$\term{B}$};
+    \node[termnode] (C1) at (0,0) {$\term{C}$};
+    \draw[->, accentline] (A1) -- node[right, font=\scriptsize] {属于} (B1);
+    \draw[->, accentline] (B1) -- node[right, font=\scriptsize] {属于} (C1);
+    \draw[->, tealline, dashed] (A1) to[bend right=42] node[left, font=\scriptsize] {结论} (C1);
+    \node[font=\scriptsize, text=aristgray] at (0,-0.65) {中项 $\term{B}$：一为主词，一为谓词};
+  \end{scope}
+
+  % 第二格
+  \begin{scope}[xshift=4.6cm]
+    \node[font=\small\bfseries, text=aristnavy] at (0,2.9) {第二格（\grk{δεύτερον σχῆμα}）};
+    \node[termnode] (M2) at (0,2.1) {$\term{M}$};
+    \node[termnode] (N2) at (-1.0,0.5) {$\term{N}$};
+    \node[termnode] (X2) at (1.0,0.5) {$\term{X}$};
+    \draw[->, accentline] (M2) -- node[left, font=\scriptsize] {属于} (N2);
+    \draw[->, accentline] (M2) -- node[right, font=\scriptsize] {属于} (X2);
+    \draw[->, tealline, dashed] (N2) -- node[below, font=\scriptsize] {结论} (X2);
+    \node[font=\scriptsize, text=aristgray] at (0,-0.65) {中项 $\term{M}$：同作两前提谓词};
+  \end{scope}
+
+  % 第三格
+  \begin{scope}[xshift=9.2cm]
+    \node[font=\small\bfseries, text=aristnavy] at (0,2.9) {第三格（\grk{τρίτον σχῆμα}）};
+    \node[termnode] (P3) at (-1.0,2.1) {$\term{P}$};
+    \node[termnode] (R3) at (1.0,2.1) {$\term{R}$};
+    \node[termnode] (S3) at (0,0.5) {$\term{S}$};
+    \draw[->, accentline] (P3) -- node[left, font=\scriptsize] {属于} (S3);
+    \draw[->, accentline] (R3) -- node[right, font=\scriptsize] {属于} (S3);
+    \draw[->, tealline, dashed] (P3) -- node[above, font=\scriptsize] {结论} (R3);
+    \node[font=\scriptsize, text=aristgray] at (0,-0.65) {中项 $\term{S}$：同作两前提主词};
+  \end{scope}
+\end{tikzpicture}
+\caption{《前分析篇》三段论三格的亚里士多德原典谓述方向（箭头表示“$\term{X}$ 属于 $\term{Y}$”）}
+\end{figure}%
+}

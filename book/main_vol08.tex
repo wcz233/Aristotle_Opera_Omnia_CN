@@ -1,0 +1,49 @@
+% !TEX program = xelatex
+% =============================================================================
+% book/main_vol08.tex — 《亚里士多德全集》第八卷独立公有版编译驱动
+% =============================================================================
+\PassOptionsToPackage{no-math}{fontspec}
+\documentclass[zihao=5, oneside, openany, a4paper, fontset=none]{ctexbook}
+
+\input{macros/ariststyle.tex}
+\input{figures/figures_master.tex}
+
+\showformalfalse
+\showbonitzfalse
+\showerratatrue
+
+\begin{document}
+
+\begin{titlepage}
+  \centering
+  \vspace*{2.4cm}
+  {\heiti\Huge\bfseries\color{aristnavy} 亚里士多德全集\par}
+  \vspace{0.45cm}
+  {\Large\grk{Ἀριστοτέλους Ἅπαντα} \quad $\cdot$ \quad \textit{Corpus Aristotelicum}\par}
+  \vspace{0.9cm}
+  {\heiti\LARGE\color{aristteal} 第八卷：伦理学四篇\par}
+  \vspace{0.35cm}
+  {\large\itshape Volume 8: Ethica\par}
+  \vspace{1.8cm}
+  {\Large [古希腊]\,斯塔吉拉的亚里士多德（Aristotle of Stagira）\quad 著\par}
+  \vfill
+  {\kaishu\normalsize
+    主要依据 1831--1870 年普鲁士皇家科学院贝克尔古希腊语标准批判版（Immanuel Bekker）直译\\
+    并参考 19 世纪至 1923 年前全球公有领域权威校勘评注与古代希腊注疏（CAG 1882--1909）\\
+    全面禁用既有中文译本，采用明晰、精确、严密的现代学术书面汉语\par}
+  \vspace{0.9cm}
+  {\normalsize \today\par}
+\end{titlepage}
+
+\frontmatter
+\tableofcontents
+
+\mainmatter
+\setcounter{part}{7}
+\part{伦理学四篇}
+\input{public_chapters/vol08_ethics/en.tex}
+\input{public_chapters/vol08_ethics/mm.tex}
+\input{public_chapters/vol08_ethics/ee.tex}
+\input{public_chapters/vol08_ethics/vv.tex}
+
+\end{document}

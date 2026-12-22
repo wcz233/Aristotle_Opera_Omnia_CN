@@ -1,0 +1,75 @@
+% =============================================================================
+% book/figures/vol05_biology/biology_figs.tex
+% 第五卷《动物生理与生殖》自主原创 TikZ 解剖与运动力学示意图库
+% =============================================================================
+
+% 图 5.1：《论动物部分》卷三第 4 章亚里士多德三腔心脏与大血管分布示意图
+\newcommand{\figPAHeartVessels}{%
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[aristdiag]
+  % 心脏外轮廓（三腔示意图）
+  \draw[accentline, fill=aristintrobg, rounded corners=12pt] (-2.2,-1.6) rectangle (2.2,1.6);
+  \draw[mainline] (-0.75,-1.55) -- (-0.75,1.55);
+  \draw[mainline] (0.75,-1.55) -- (0.75,1.55);
+  \node[font=\footnotesize\bfseries, text=aristnavy, align=center] at (-1.47,0.1) {右腔\\（最大\\血最温热）};
+  \node[font=\footnotesize\bfseries, text=aristcrimson, align=center] at (0,0.1) {中腔\\（本原枢纽\\连接肺与血管）};
+  \node[font=\footnotesize\bfseries, text=aristteal, align=center] at (1.47,0.1) {左腔\\（最小\\血较清稀）};
+
+  % 大血管与主动脉主干
+  \draw[->, accentline, line width=1.4pt] (-1.45,1.6) -- (-1.45,2.7) node[above, font=\scriptsize] {大血管（\grk{μεγάλη φλέψ}，向上分支）};
+  \draw[->, accentline, line width=1.4pt] (-1.45,-1.6) -- (-1.45,-2.5) node[below, font=\scriptsize] {大血管（向下分支）};
+  \draw[->, aristcrimson, line width=1.2pt] (0,1.6) -- (0,2.7) node[above, font=\scriptsize] {主动脉（\grk{ἀορτή}）};
+  \draw[->, tealline, line width=1.0pt] (1.45,1.6) -- (2.9,2.2) node[right, font=\scriptsize] {通往肺部与气管};
+\end{tikzpicture}
+\caption{《论动物部分》卷三第 4 章亚里士多德三腔心脏与血管本原示意图（\bekkertag{666b21--667b15}）}
+\end{figure}%
+}
+
+% 图 5.2：《论动物运动》第 1--2 章固定支点与关节屈伸杠杆示意图
+\newcommand{\figMAJointFulcrum}{%
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[aristdiag]
+  % 固定点 A（关节中心），两段肢体 AB、AC
+  \coordinate (A) at (0,0);
+  \coordinate (B) at (-2.8,0);
+  \coordinate (C) at (2.4,1.5);
+  \coordinate (C0) at (2.8,0);
+  \draw[mainline, line width=1.3pt] (B) -- (A);
+  \draw[accentline, line width=1.3pt] (A) -- (C);
+  \draw[auxline] (A) -- (C0);
+  \draw[->, tealline] (2.3,0.15) arc (4:31:2.3cm) node[midway, right, font=\scriptsize] {屈伸运动};
+  \fill[aristcrimson] (A) circle (2.6pt);
+  \node[below, font=\small] at (A) {$\gA$（静止支点/关节）};
+  \node[left, font=\small] at (B) {$\gB$（相对静止段）};
+  \node[above right, font=\small] at (C) {$\gC$（运动肢端）};
+  \node[right, font=\scriptsize, text=aristgray] at (C0) {$\gC'$（原位）};
+\end{tikzpicture}
+\caption{《论动物运动》第 1--2 章关节静止支点与肢体运动模型（\bekkertag{698a14--698b7}）}
+\end{figure}%
+}
+
+% 图 5.3：《论动物行进》第 14 章四足动物对角步态（斜行序）示意图
+\newcommand{\figIADiagonalGait}{%
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[aristdiag]
+  % 躯干与四足 A(右前), B(左前), C(右后), D(左后)
+  \draw[accentline, fill=aristintrobg, rounded corners=6pt] (-1.6,-0.75) rectangle (1.6,0.75);
+  \node[font=\footnotesize\bfseries, text=aristnavy] at (0,0) {动物躯干（前进方向 $\longrightarrow$）};
+  \node[termnode, minimum size=16pt] (A) at (1.5,1.45) {$\gA$};
+  \node[termnode, minimum size=16pt] (B) at (1.5,-1.45) {$\gB$};
+  \node[termnode, minimum size=16pt] (C) at (-1.5,1.45) {$\gC$};
+  \node[termnode, minimum size=16pt] (D) at (-1.5,-1.45) {$\gD$};
+  \node[right, font=\scriptsize] at (1.85,1.45) {右前足（第 1 步）};
+  \node[right, font=\scriptsize] at (1.85,-1.45) {左前足（第 3 步）};
+  \node[left, font=\scriptsize] at (-1.85,1.45) {右后足（第 4 步）};
+  \node[left, font=\scriptsize] at (-1.85,-1.45) {左后足（第 2 步）};
+  \draw[->, aristcrimson, line width=1.0pt, dashed] (A) -- (D);
+  \draw[->, tealline, line width=1.0pt, dashed] (B) -- (C);
+  \node[font=\scriptsize, text=aristgray] at (0,-2.15) {对角交替迈步顺序：$\gA \to \gD \to \gB \to \gC$（保持重心稳定于支撑对角线上）};
+\end{tikzpicture}
+\caption{《论动物行进》第 14 章四足动物对角步态顺序示意图（\bekkertag{712a24--712b21}）}
+\end{figure}%
+}

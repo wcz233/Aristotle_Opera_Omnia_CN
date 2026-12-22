@@ -1,0 +1,126 @@
+% =============================================================================
+% book/figures/vol02_physics/physics_figs.tex
+% 第二卷《自然哲学与宇宙论》自主原创 TikZ 物理、宇宙与天象示意图库
+% =============================================================================
+
+% 图 2.1：《物理学》卷六第 9 章芝诺“运动场悖论”两列相反运动物体示意图
+\newcommand{\figPhysZenoStadium}{%
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[aristdiag]
+  % 初始位置
+  \node[font=\small\bfseries, text=aristnavy, anchor=west] at (-3.5,2.2) {初始时刻：};
+  \foreach \i/\lbl in {1/A_1,2/A_2,3/A_3,4/A_4}{
+    \draw[mainline, fill=aristintrobg] (\i*0.9-1.8, 1.95) rectangle ++(0.75,0.45);
+    \node[font=\scriptsize] at (\i*0.9-1.425, 2.175) {$\lbl$};
+  }
+  \foreach \i/\lbl in {1/B_1,2/B_2,3/B_3,4/B_4}{
+    \draw[accentline, fill=aristphilbg] (\i*0.9-3.6, 1.35) rectangle ++(0.75,0.45);
+    \node[font=\scriptsize] at (\i*0.9-3.225, 1.575) {$\lbl$};
+  }
+  \draw[->, accentline] (0.2,1.575) -- (1.1,1.575) node[right, font=\scriptsize] {向右运动};
+  \foreach \i/\lbl in {1/C_1,2/C_2,3/C_3,4/C_4}{
+    \draw[tealline, fill=aristcagbg] (\i*0.9+0.0, 0.75) rectangle ++(0.75,0.45);
+    \node[font=\scriptsize] at (\i*0.9+0.375, 0.975) {$\lbl$};
+  }
+  \draw[->, tealline] (0.7,0.975) -- (-0.2,0.975) node[left, font=\scriptsize] {向左等速运动};
+
+  % 对齐时刻
+  \node[font=\small\bfseries, text=aristnavy, anchor=west] at (-3.5,-0.5) {对齐时刻：};
+  \foreach \i/\lbl in {1/A_1,2/A_2,3/A_3,4/A_4}{
+    \draw[mainline, fill=aristintrobg] (\i*0.9-1.8, -0.75) rectangle ++(0.75,0.45);
+    \node[font=\scriptsize] at (\i*0.9-1.425, -0.525) {$\lbl$};
+  }
+  \foreach \i/\lbl in {1/B_1,2/B_2,3/B_3,4/B_4}{
+    \draw[accentline, fill=aristphilbg] (\i*0.9-1.8, -1.35) rectangle ++(0.75,0.45);
+    \node[font=\scriptsize] at (\i*0.9-1.425, -1.125) {$\lbl$};
+  }
+  \foreach \i/\lbl in {1/C_1,2/C_2,3/C_3,4/C_4}{
+    \draw[tealline, fill=aristcagbg] (\i*0.9-1.8, -1.95) rectangle ++(0.75,0.45);
+    \node[font=\scriptsize] at (\i*0.9-1.425, -1.725) {$\lbl$};
+  }
+  \node[font=\scriptsize, text=aristgray] at (0.5,-2.45) {静止列 $A$ 与相向等速运动列 $B$、$C$：亚里士多德指出其谬误在于混淆了相对运动与绝对运动};
+\end{tikzpicture}
+\caption{《物理学》卷六第 9 章芝诺“运动场悖论”（\bekkertag{239b33--240a18}）示意图}
+\end{figure}%
+}
+
+% 图 2.2：《论天》亚里士多德同心球宇宙层级与五元素自然位置图
+\newcommand{\figCaelCosmos}{%
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[aristdiag]
+  \fill[aristintrobg] (0,0) circle (3.5cm);
+  \draw[accentline] (0,0) circle (3.5cm);
+  \fill[aristphilbg] (0,0) circle (2.6cm);
+  \draw[tealline] (0,0) circle (2.6cm);
+  \fill[aristcagbg] (0,0) circle (1.95cm);
+  \draw[mainline] (0,0) circle (1.95cm);
+  \fill[aristnavy!12] (0,0) circle (1.35cm);
+  \draw[mainline] (0,0) circle (1.35cm);
+  \fill[aristbronze!22] (0,0) circle (0.75cm);
+  \draw[mainline] (0,0) circle (0.75cm);
+
+  \node[font=\scriptsize\bfseries] at (0,0) {土（\grk{γῆ}）};
+  \node[font=\scriptsize] at (0,1.03) {水（\grk{ὕδωρ}）};
+  \node[font=\scriptsize] at (0,1.65) {气（\grk{ἀήρ}）};
+  \node[font=\scriptsize] at (0,2.27) {火（\grk{πῦρ}）};
+  \node[font=\scriptsize\bfseries, text=aristnavy] at (0,3.05) {月上以太界（\grk{αἰθήρ}）· 永恒圆周运动};
+  \node[font=\scriptsize, text=aristgray] at (0,-3.85) {月下四元素：直线向心/离心运动，有生有灭 \quad|\quad 月上第五元素：永恒匀速圆周运动};
+\end{tikzpicture}
+\caption{《论天》五元素自然位置与月下/月上同心球宇宙结构示意图}
+\end{figure}%
+}
+
+% 图 2.3：《天象学》卷二第 6 章十二方位风向玫瑰图（363a21--363b27）
+\newcommand{\figMeteorWindRose}{%
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[aristdiag, scale=0.95]
+  \draw[accentline] (0,0) circle (2.5cm);
+  \foreach \ang/\code/\zh in {
+    90/A/北风（\grk{ἀπαρκτίας}）,
+    60/K/北偏东风（\grk{μέσης}）,
+    30/E/东北风（\grk{καικίας}）,
+    0/B/东风（\grk{ἀπηλιώτης}）,
+    -30/Z/东南风（\grk{εὖρος}）,
+    -60/N/南偏东风（\grk{φοινικίας}）,
+    -90/G/南风（\grk{νότος}）,
+    -150/H/西南风（\grk{λίψ}）,
+    180/D/西风（\grk{ζέφυρος}）,
+    150/T/西北风（\grk{ἀργέστης}）,
+    120/I/北偏西风（\grk{θρασκίας}）
+  }{
+    \draw[auxline] (0,0) -- (\ang:2.5cm);
+    \fill (\ang:2.5cm) circle (1.5pt);
+    \node[font=\scriptsize, anchor={\ang+180}] at (\ang:2.65cm) {$\mathrm{\code}$\,\zh};
+  }
+  \node[font=\scriptsize\bfseries, text=aristnavy] at (0,0) {地平圆};
+\end{tikzpicture}
+\caption{《天象学》卷二第 6 章地平圆与各风向方位示意图（\bekkertag{363a21--363b27}）}
+\end{figure}%
+}
+
+% 图 2.4：《天象学》卷三第 5 章彩虹半球几何光学反射图（375b16--377a28）
+\newcommand{\figMeteorRainbow}{%
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[aristdiag]
+  % 地平线与半圆
+  \draw[mainline] (-3.2,0) -- (3.2,0);
+  \draw[accentline] (2.4,0) arc (0:180:2.4cm);
+  \coordinate (H) at (-2.4,0); % 太阳 H
+  \coordinate (K) at (0,0);    % 观测者 K
+  \coordinate (M) at (1.5,1.87); % 反射云滴 M
+  \coordinate (P) at (2.4,0);  % 对日点极 P
+  \draw[tealline] (H) -- (M) -- (K);
+  \draw[auxline] (M) -- (1.5,0);
+  \foreach \pt/\lbl/\pos in {H/\gH/below left, K/\gK/below, M/\gM/above right, P/\gP/below right}{
+    \fill (\pt) circle (1.5pt);
+    \node[\pos, font=\small] at (\pt) {$\lbl$};
+  }
+  \node[font=\scriptsize, text=aristgray] at (0,-0.65) {太阳 $\gH$、观测者 $\gK$、云雾反射点 $\gM$ 与圆锥轴 $\gH\gK\gP$：满足 $\gM\gK \gratio \gM\gH$ 为定比的阿波罗尼奥斯圆弧};
+\end{tikzpicture}
+\caption{《天象学》卷三第 5 章彩虹反射定比轨迹几何示意图（\bekkertag{375b16--377a28}）}
+\end{figure}%
+}

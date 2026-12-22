@@ -1,0 +1,151 @@
+% =============================================================================
+% book/macros/aristsymbols.tex
+% 《亚里士多德全集》（Corpus Aristotelicum）语义符号宏、贝克尔边注锚点、
+% 跨篇互引、莱顿校勘符号、分层注疏与静默后置核验（Lean 4 / Bonitz）接口
+% =============================================================================
+
+% ---- 1. 古希腊语与拉丁语行内排版宏（多音符 Gentium Plus） ----
+\newcommand{\grk}[1]{{\greekfont #1}}
+\newcommand{\greek}[1]{{\greekfont #1}}
+\newcommand{\lat}[1]{\textit{#1}}
+
+% ---- 2. 逻辑词项、力学/几何点标与数学符号（与 TikZ 图 100% 统一） ----
+\newcommand{\term}[1]{\mathrm{#1}}              % 三段论词项字母，如 \term{A}、\term{B}、\term{C}
+\newcommand{\gA}{\mathrm{A}}
+\newcommand{\gB}{\mathrm{B}}
+\newcommand{\gC}{\mathrm{C}}
+\newcommand{\gD}{\mathrm{D}}
+\newcommand{\gE}{\mathrm{E}}
+\newcommand{\gF}{\mathrm{F}}
+\newcommand{\gG}{\mathrm{G}}
+\newcommand{\gH}{\mathrm{H}}
+\newcommand{\gI}{\mathrm{I}}
+\newcommand{\gK}{\mathrm{K}}
+\newcommand{\gL}{\mathrm{L}}
+\newcommand{\gM}{\mathrm{M}}
+\newcommand{\gN}{\mathrm{N}}
+\newcommand{\gO}{\mathrm{O}}
+\newcommand{\gP}{\mathrm{P}}
+\newcommand{\gQ}{\mathrm{Q}}
+\newcommand{\gR}{\mathrm{R}}
+\newcommand{\gS}{\mathrm{S}}
+\newcommand{\gT}{\mathrm{T}}
+\newcommand{\gU}{\mathrm{U}}
+\newcommand{\gV}{\mathrm{V}}
+\newcommand{\gW}{\mathrm{W}}
+\newcommand{\gX}{\mathrm{X}}
+\newcommand{\gY}{\mathrm{Y}}
+\newcommand{\gZ}{\mathrm{Z}}
+\newcommand{\gseg}[1]{\mathrm{#1}}
+\newcommand{\gline}[1]{\mathrm{#1}}
+\newcommand{\gcirc}[1]{\mathrm{#1}}
+\newcommand{\gang}[1]{\angle\mathrm{#1}}
+\newcommand{\gtri}[1]{\triangle\mathrm{#1}}
+\newcommand{\garc}[1]{\widehat{\mathrm{#1}}}
+\newcommand{\gratio}{\mathbin{:}}
+\newcommand{\gprop}{\mathrel{::}}
+
+% ---- 3. 全局唯一规范锚点、贝克尔页栏行号边注与跨篇互引 ----
+% 注册篇/卷/章/残篇规范锚点：\aristanchor{Met.A.1} 或 \aristanchor{Cat.1}
+\newcommand{\aristanchor}[1]{%
+  \phantomsection\label{arist:#1}%
+}
+
+% 显式印出锚点标签（用于残篇、问题条目、目录索引）
+\newcommand{\aristid}[1]{%
+  \phantomsection\label{arist:#1}%
+  {\sffamily\footnotesize\color{aristnavy}\textbf{[#1]}}%
+}
+
+% 贝克尔页栏行号边注（如 \bekker{980a21}，同时注册页码锚点，支持正文内任意位置调用）
+\newcommand{\bekker}[1]{%
+  \marginnote{\raggedright\scriptsize\sffamily\color{aristgray}#1}%
+  \ignorespaces
+}
+
+% 行内贝克尔标记（用于表格、标题或脚注内部）
+\newcommand{\bekkertag}[1]{%
+  {\scriptsize\sffamily\color{aristgray}[#1]}%
+}
+
+% 《雅典政制》纸草分栏/分节边注与《残篇》Rose³ 编号边注
+\newcommand{\athsec}[1]{%
+  \marginnote{\raggedright\scriptsize\sffamily\color{aristgray}§#1}%
+  \ignorespaces
+}
+\newcommand{\roseref}[1]{%
+  \marginnote{\raggedright\scriptsize\sffamily\color{aristgray}R\textsuperscript{3}\,#1}%
+  \ignorespaces
+}
+
+% 跨篇可点击互引宏：\citearist{Phys.II.3}{194b16} 或第二个参数为空 \citearist{Cat.5}{}
+\newcommand{\citearist}[2]{%
+  \hspace{0.1em}{\footnotesize\sffamily\color{aristnavy}%
+  \hyperref[arist:#1]{[#1\ifstrempty{#2}{}{,\,#2}]}}%
+}
+
+% 仅按篇目短称显示的可点击互引：\citearisttext{Met.A.1}{《形而上学》卷一第 1 章}
+\newcommand{\citearisttext}[2]{%
+  \hyperref[arist:#1]{#2}%
+}
+
+% ---- 4. 真伪分级标识（公认亲著无星号；* 存疑；** 后期逍遥学派/传统伪作） ----
+\newcommand{\authenticity}[1]{%
+  \ifstrempty{#1}{}{%
+    \hspace{0.25em}{\footnotesize\sffamily\color{aristbronze}#1}%
+  }%
+}
+
+% ---- 5. 莱顿校勘体系（Leiden Conventions，GRC-R05 铁律） ----
+\newcommand{\leidenlacuna}[1]{[#1]}                     % 原件物理残缺编者拟补 [αβγ]
+\newcommand{\leidenadd}[1]{$\langle$#1$\rangle$}        % 抄手误漏校补 ⟨αβγ⟩
+\newcommand{\leidendel}[1]{\{#1\}}                      % 抄手衍文括删 {αβγ}
+\newcommand{\leidenexp}[1]{(#1)}                        % 展开缩写 (αβγ)
+\newcommand{\leidenerase}[1]{$\llbracket$#1$\rrbracket$}% 原件刮删重写 ⟦αβγ⟧
+\newcommand{\leidencrux}[1]{$\dagger$#1$\dagger$}       % 严重讹损无法确解 †...†
+
+% ---- 6. 分层学术脚注宏（100% 全球公有底本；严格区分校勘/古注/译者注） ----
+\newcommand{\critnote}[1]{\footnote{【校勘注】#1}}
+\newcommand{\cagnote}[1]{\footnote{【古代注疏】#1}}
+\newcommand{\transnote}[1]{\footnote{#1——译者注}}
+
+% ---- 7. 逻辑/传本待核钩子（第一阶段轻量标记，第三阶段轨 A/B 机器终裁） ----
+\newif\ifshowerrata
+\showerratatrue
+\newcommand{\erratanote}[1]{%
+  \ifshowerrata
+    \footnote{\textcolor{aristerrata}{【待机核复审】}#1}%
+  \fi
+}
+
+% ---- 8. 静默后置核验接口（第一、二阶段隐藏；第三阶段切换开关激活） ----
+% 轨 A：Lean 4 演绎内核接口
+\newif\ifshowformal
+\showformalfalse
+\newcommand{\leanref}[1]{%
+  \ifshowformal
+    \par\noindent{\scriptsize\ttfamily\color{aristteal}[Lean 4 / AristotleFormal: #1]}\par
+  \fi
+}
+\newenvironment{formalcomment}{%
+  \ifshowformal
+    \par\noindent\textbf{\color{aristteal}【Lean 4 演绎核验附注】}\small\ignorespaces
+  \else
+    \setbox0=\vbox\bgroup
+  \fi
+}{%
+  \ifshowformal
+    \par\addvspace{0.35\baselineskip}%
+  \else
+    \egroup
+  \fi
+}
+
+% 轨 B：数字化“中文博尼茨索引”概念锚点接口
+\newif\ifshowbonitz
+\showbonitzfalse
+\newcommand{\bonitzref}[2]{%
+  \ifshowbonitz
+    {\scriptsize\ttfamily\color{aristbronze}[Bonitz:#1|#2]}%
+  \fi
+}

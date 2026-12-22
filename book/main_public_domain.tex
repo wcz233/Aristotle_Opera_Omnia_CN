@@ -1,0 +1,141 @@
+% !TEX program = xelatex
+% =============================================================================
+% book/main_public_domain.tex — 【《亚里士多德全集》十卷全本 · 人类公有版】
+% 100% 立足全球公有领域古希腊/拉丁原典与 100% 自主原创 TikZ 矢量插图，
+% 全面禁用一切既有中文译本，严禁引入 copyrighted_chapters/
+% =============================================================================
+\PassOptionsToPackage{no-math}{fontspec}
+\documentclass[zihao=5, oneside, openany, a4paper, fontset=none]{ctexbook}
+
+\input{macros/ariststyle.tex}
+\input{figures/figures_master.tex}
+
+% 第一、二阶段静默隐藏后置核验接口（第三阶段切换为 \showformaltrue / \showbonitztrue）
+\showformalfalse
+\showbonitzfalse
+\showerratatrue
+
+\begin{document}
+
+% ---- 全集总扉页 ----
+\begin{titlepage}
+  \centering
+  \vspace*{2.0cm}
+  {\heiti\Huge\bfseries\color{aristnavy} 亚\,里\,士\,多\,德\,全\,集\par}
+  \vspace{0.5cm}
+  {\Large\grk{Ἀριστοτέλους Ἅπαντα}\par}
+  \vspace{0.25cm}
+  {\large\itshape Aristotelis Opera \quad $\cdot$ \quad Corpus Aristotelicum\par}
+  \vspace{0.6cm}
+  {\kaishu\Large （贝克尔正编四十六篇及《雅典政制》、罗斯三版《残篇》与古代核心注疏 · 人类公有原典十卷现代译注本）\par}
+  \vspace{0.4cm}
+  {\small\color{aristteal}\sffamily 【十卷全本：工具论 $\cdot$ 自然哲学与宇宙论 $\cdot$ 灵魂与自然小论 $\cdot$ 动物志 $\cdot$ 动物生理与生殖\\
+  自然与力学小品及《问题集》 $\cdot$ 形而上学 $\cdot$ 伦理学四篇 $\cdot$ 政治家政修辞与诗学 $\cdot$ 雅典政制、残篇与 CAG 古注精选】\par}
+  \vspace{1.6cm}
+  {\Large [古希腊]\,斯塔吉拉的亚里士多德（Aristotle of Stagira，公元前 384--前 322 年）\quad 著\par}
+  \vspace{0.45cm}
+  {\kaishu\normalsize 附：贝克尔标准页栏行号边注、全套自主 TikZ 逻辑/物理/生物/力学/伦理插图、分层校勘注疏与核心术语总表\par}
+  \vfill
+  {\kaishu\normalsize
+    主要依据 1831--1870 年普鲁士皇家科学院贝克尔标准批判版五卷本（Immanuel Bekker）古希腊/拉丁一手原典直译\\
+    并参考 19 世纪至 1923 年前全球公有领域权威校本与评注（Waitz, Bonitz, Schwegler, Prantl, Susemihl, Rose\textsuperscript{3},\\
+    Kenyon, Sandys, Bywater, Hicks, Grant, Stewart, Newman, Cope--Sandys, Firmin-Didot, Aldine 1495--1498）\\
+    及普鲁士皇家科学院《古代希腊语亚里士多德评注集成》（CAG 1882--1909）\\
+    全面禁用既有中文译本，采用明晰、精确、严密的现代学术书面汉语，遵循 GB/T 15834 与 GB/T 15835 国家标准\par}
+  \vspace{0.9cm}
+  {\normalsize \today\par}
+\end{titlepage}
+
+% ---- 卷首总纲、目录、第欧根尼·拉尔修亚里士多德传与术语总表 ----
+\frontmatter
+\tableofcontents
+\input{public_chapters/frontmatter/preface_editorial.tex}
+\input{public_chapters/frontmatter/dl_vita.tex}
+\input{public_chapters/frontmatter/terminology_table.tex}
+
+% ---- 正文：十卷全本（按贝克尔标准序） ----
+\mainmatter
+
+% 第一卷：工具论（逻辑学六篇）
+\part{工具论（逻辑学六篇）}
+\input{public_chapters/vol01_organon/cat.tex}
+\input{public_chapters/vol01_organon/int.tex}
+\input{public_chapters/vol01_organon/apr.tex}
+\input{public_chapters/vol01_organon/apo.tex}
+\input{public_chapters/vol01_organon/top.tex}
+\input{public_chapters/vol01_organon/se.tex}
+
+% 第二卷：自然哲学与宇宙论（五篇）
+\part{自然哲学与宇宙论（五篇）}
+\input{public_chapters/vol02_physics/phys.tex}
+\input{public_chapters/vol02_physics/cael.tex}
+\input{public_chapters/vol02_physics/gc.tex}
+\input{public_chapters/vol02_physics/meteor.tex}
+\input{public_chapters/vol02_physics/demundo.tex}
+
+% 第三卷：灵魂与自然小论（十篇）
+\part{灵魂与自然小论（十篇）}
+\input{public_chapters/vol03_de_anima/dean.tex}
+\input{public_chapters/vol03_de_anima/sens.tex}
+\input{public_chapters/vol03_de_anima/mem.tex}
+\input{public_chapters/vol03_de_anima/somn.tex}
+\input{public_chapters/vol03_de_anima/insomn.tex}
+\input{public_chapters/vol03_de_anima/divsomn.tex}
+\input{public_chapters/vol03_de_anima/longvit.tex}
+\input{public_chapters/vol03_de_anima/juv.tex}
+\input{public_chapters/vol03_de_anima/resp.tex}
+\input{public_chapters/vol03_de_anima/spir.tex}
+
+% 第四卷：动物志（十卷全）
+\part{动物志（十卷全）}
+\input{public_chapters/vol04_historia_animalium/ha.tex}
+
+% 第五卷：动物生理与生殖（四篇）
+\part{动物生理与生殖（四篇）}
+\input{public_chapters/vol05_biology/pa.tex}
+\input{public_chapters/vol05_biology/ma.tex}
+\input{public_chapters/vol05_biology/ia.tex}
+\input{public_chapters/vol05_biology/ga.tex}
+
+% 第六卷：自然与力学小品及《问题集》（九篇）
+\part{自然与力学小品及《问题集》（九篇）}
+\input{public_chapters/vol06_opuscula_problemata/col.tex}
+\input{public_chapters/vol06_opuscula_problemata/aud.tex}
+\input{public_chapters/vol06_opuscula_problemata/physiog.tex}
+\input{public_chapters/vol06_opuscula_problemata/plant.tex}
+\input{public_chapters/vol06_opuscula_problemata/mir.tex}
+\input{public_chapters/vol06_opuscula_problemata/mech.tex}
+\input{public_chapters/vol06_opuscula_problemata/prob.tex}
+\input{public_chapters/vol06_opuscula_problemata/li.tex}
+\input{public_chapters/vol06_opuscula_problemata/vs.tex}
+
+% 第七卷：形而上学与埃利亚学派辨难（二篇）
+\part{形而上学与埃利亚学派辨难（二篇）}
+\input{public_chapters/vol07_metaphysics/mxg.tex}
+\input{public_chapters/vol07_metaphysics/met.tex}
+
+% 第八卷：伦理学四篇
+\part{伦理学四篇}
+\input{public_chapters/vol08_ethics/en.tex}
+\input{public_chapters/vol08_ethics/mm.tex}
+\input{public_chapters/vol08_ethics/ee.tex}
+\input{public_chapters/vol08_ethics/vv.tex}
+
+% 第九卷：政治、家政、修辞与诗学（五篇）
+\part{政治、家政、修辞与诗学（五篇）}
+\input{public_chapters/vol09_politics_poetics/pol.tex}
+\input{public_chapters/vol09_politics_poetics/oec.tex}
+\input{public_chapters/vol09_politics_poetics/rhet.tex}
+\input{public_chapters/vol09_politics_poetics/rhetalex.tex}
+\input{public_chapters/vol09_politics_poetics/poet.tex}
+
+% 第十卷：雅典政制、残篇与古代注疏精选
+\part{雅典政制、残篇与古代注疏精选}
+\input{public_chapters/vol10_athpol_fragments/athpol.tex}
+\input{public_chapters/vol10_athpol_fragments/frag_rose3.tex}
+\input{public_chapters/vol10_athpol_fragments/epist.tex}
+\input{public_chapters/vol10_athpol_fragments/div.tex}
+\input{public_chapters/vol10_athpol_fragments/cag_selections.tex}
+\input{public_chapters/vol10_athpol_fragments/appendix_bekker_index.tex}
+
+\end{document}

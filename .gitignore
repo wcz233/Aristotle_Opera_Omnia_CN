@@ -1,0 +1,38 @@
+# 原典档案、个人研读本与编译缓存仅留在本地
+/sources/
+/book/copyrighted_chapters/
+/book/main_complete_personal.tex
+/book/main_private_supplement.tex
+/book/tmp_build/
+
+# 只收录公开版合订本与十卷单行本
+*.pdf
+!/book/Aristotle_Complete_Works_PublicDomain.pdf
+!/book/Aristotle_Vol0[1-9]_*_PublicDomain.pdf
+!/book/Aristotle_Vol10_*_PublicDomain.pdf
+
+# 排除 LaTeX / XeLaTeX 临时编译产物
+*.aux
+*.log
+*.out
+*.toc
+*.lof
+*.lot
+*.fdb_latexmk
+*.fls
+*.synctex.gz
+*.xdv
+*.bbl
+*.blg
+*.idx
+*.ilg
+*.ind
+*.nav
+*.snm
+*.vrb
+
+# 排除 Python 缓存与系统临时文件
+__pycache__/
+*.py[cod]
+.DS_Store
+Thumbs.db

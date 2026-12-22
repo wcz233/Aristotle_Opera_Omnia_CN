@@ -1,0 +1,136 @@
+{
+  "project": "Corpus Aristotelicum — 十卷全本中文现代学术译注本",
+  "volumes": [
+    {
+      "vol": 1,
+      "dir": "vol01_organon",
+      "title_zh": "工具论（逻辑学六篇）",
+      "title_la": "Organon",
+      "works": [
+        {"id": "Cat", "zh": "范畴篇", "grc": "Κατηγορίαι", "la": "Categoriae", "bekker": "1a1--15b33", "auth": "", "source": "first1kgreek_tlg0086/tlg006/tlg0086.tlg006.1st1K-grc1.xml", "audit_bekker": false},
+        {"id": "Int", "zh": "解释篇", "grc": "Περὶ ἑρμηνείας", "la": "De Interpretatione", "bekker": "16a1--24b9", "auth": "", "source": "first1kgreek_tlg0086/tlg017/tlg0086.tlg017.1st1K-grc1.xml", "audit_bekker": false},
+        {"id": "APr", "zh": "前分析篇", "grc": "Ἀναλυτικὰ πρότερα", "la": "Analytica Priora", "bekker": "24a10--70b38", "auth": "", "source": "first1kgreek_tlg0086/tlg001/tlg0086.tlg001.1st1K-grc1.xml", "subpart": "priora", "audit_bekker": false},
+        {"id": "APo", "zh": "后分析篇", "grc": "Ἀναλυτικὰ ὕστερα", "la": "Analytica Posteriora", "bekker": "71a1--100b17", "auth": "", "source": "first1kgreek_tlg0086/tlg001/tlg0086.tlg001.1st1K-grc1.xml", "subpart": "posteriora", "audit_bekker": false},
+        {"id": "Top", "zh": "论题篇", "grc": "Τοπικά", "la": "Topica", "bekker": "100a18--164b19", "auth": "", "source": "first1kgreek_tlg0086/tlg044/tlg0086.tlg044.1st1K-grc1.xml", "audit_bekker": false},
+        {"id": "SE", "zh": "辨谬篇", "grc": "Περὶ σοφιστικῶν ἐλέγχων", "la": "De Sophisticis Elenchis", "bekker": "164a20--184b8", "auth": "", "source": "first1kgreek_tlg0086/tlg040/tlg0086.tlg040.1st1K-grc1.xml", "audit_bekker": false}
+      ]
+    },
+    {
+      "vol": 2,
+      "dir": "vol02_physics",
+      "title_zh": "自然哲学与宇宙论（五篇）",
+      "title_la": "Physica et Cosmologica",
+      "works": [
+        {"id": "Phys", "zh": "物理学", "grc": "Φυσικὴ ἀκρόασις", "la": "Physica", "bekker": "184a10--267b26", "auth": "", "source": "first1kgreek_tlg0086/tlg031/tlg0086.tlg031.1st1K-grc1.xml", "alt_source": "first1kgreek_tlg0086/tlg054/tlg0086.tlg054.1st1K-grc1.xml", "audit_bekker": true},
+        {"id": "Cael", "zh": "论天", "grc": "Περὶ οὐρανοῦ", "la": "De Caelo", "bekker": "268a1--313b23", "auth": "", "source": "first1kgreek_tlg0086/tlg005/tlg0086.tlg005.1st1K-grc1.xml", "audit_bekker": false},
+        {"id": "GC", "zh": "论生成与毁灭", "grc": "Περὶ γενέσεως καὶ φθορᾶς", "la": "De Generatione et Corruptione", "bekker": "314a1--338b19", "auth": "", "source": "first1kgreek_tlg0086/tlg013/tlg0086.tlg013.1st1K-grc2.xml", "audit_bekker": false},
+        {"id": "Meteor", "zh": "天象学", "grc": "Μετεωρολογικά", "la": "Meteorologica", "bekker": "338a20--390b22", "auth": "", "source": "first1kgreek_tlg0086/tlg026/tlg0086.tlg026.1st1K-grc1.xml", "audit_bekker": false},
+        {"id": "DeMundo", "zh": "论宇宙", "grc": "Περὶ κόσμου", "la": "De Mundo", "bekker": "391a1--401b29", "auth": "**", "source": "wikisource_el_supplement/De_Mundo_391a-401b_el_wikisource.txt", "audit_bekker": false}
+      ]
+    },
+    {
+      "vol": 3,
+      "dir": "vol03_de_anima",
+      "title_zh": "灵魂与自然小论（十篇）",
+      "title_la": "De Anima et Parva Naturalia",
+      "works": [
+        {"id": "DeAn", "zh": "论灵魂", "grc": "Περὶ ψυχῆς", "la": "De Anima", "bekker": "402a1--435b25", "auth": "", "source": "first1kgreek_tlg0086/tlg002/tlg0086.tlg002.1st1K-grc1.xml", "alt_source": "first1kgreek_tlg0086/tlg052/tlg0086.tlg052.1st1K-grc1.xml", "audit_bekker": false},
+        {"id": "Sens", "zh": "论感觉及其对象", "grc": "Περὶ αἰσθήσεως καὶ αἰσθητῶν", "la": "De Sensu et Sensibilibus", "bekker": "436a1--449b3", "auth": "", "source": "first1kgreek_tlg0086/tlg041/tlg0086.tlg041.1st1K-grc1.xml", "audit_bekker": false},
+        {"id": "Mem", "zh": "论记忆与回忆", "grc": "Περὶ μνήμης καὶ ἀναμνήσεως", "la": "De Memoria et Reminiscentia", "bekker": "449b4--453b11", "auth": "", "source": "first1kgreek_tlg0086/tlg024/tlg0086.tlg024.1st1K-grc1.xml", "audit_bekker": false},
+        {"id": "Somn", "zh": "论睡眠与清醒", "grc": "Περὶ ὕπνου καὶ ἐγρηγόρσεως", "la": "De Somno et Vigilia", "bekker": "453b11--458a32", "auth": "", "source": "first1kgreek_tlg0086/tlg042/tlg0086.tlg042.1st1K-grc1.xml", "audit_bekker": false},
+        {"id": "Insomn", "zh": "论梦", "grc": "Περὶ ἐνυπνίων", "la": "De Insomniis", "bekker": "458a33--462b11", "auth": "", "source": "first1kgreek_tlg0086/tlg016/tlg0086.tlg016.1st1K-grc1.xml", "audit_bekker": false},
+        {"id": "DivSomn", "zh": "论梦中征兆", "grc": "Περὶ τῆς καθ' ὕπνον μαντικῆς", "la": "De Divinatione per Somnum", "bekker": "462b12--464b18", "auth": "", "source": "first1kgreek_tlg0086/tlg008/tlg0086.tlg008.1st1K-grc1.xml", "audit_bekker": false},
+        {"id": "LongVit", "zh": "论生命长短", "grc": "Περὶ μακροβιότητος καὶ βραχυβιότητος", "la": "De Longitudine et Brevitate Vitae", "bekker": "464b19--467b9", "auth": "", "source": "first1kgreek_tlg0086/tlg020/tlg0086.tlg020.1st1K-grc1.xml", "audit_bekker": false},
+        {"id": "Juv", "zh": "论青年与老年、生与死", "grc": "Περὶ νεότητος καὶ γήρως, καὶ ζωῆς καὶ θανάτου", "la": "De Iuventute et Senectute, De Vita et Morte", "bekker": "467b10--470b5", "auth": "", "source": "first1kgreek_tlg0086/tlg018/tlg0086.tlg018.1st1K-grc1.xml", "audit_bekker": false},
+        {"id": "Resp", "zh": "论呼吸", "grc": "Περὶ ἀναπνοῆς", "la": "De Respiratione", "bekker": "470b6--480b30", "auth": "", "source": "first1kgreek_tlg0086/tlg037/tlg0086.tlg037.1st1K-grc1.xml", "audit_bekker": false},
+        {"id": "Spir", "zh": "论气息", "grc": "Περὶ πνεύματος", "la": "De Spiritu", "bekker": "481a1--486b4", "auth": "**", "source": "first1kgreek_tlg0086/tlg043/tlg0086.tlg043.1st1K-grc1.xml", "audit_bekker": false}
+      ]
+    },
+    {
+      "vol": 4,
+      "dir": "vol04_historia_animalium",
+      "title_zh": "动物志（十卷全）",
+      "title_la": "Historia Animalium",
+      "works": [
+        {"id": "HA", "zh": "动物志", "grc": "Τῶν περὶ τὰ ζῷα ἱστοριῶν", "la": "Historia Animalium", "bekker": "486a5--638b37", "auth": "", "source": "first1kgreek_tlg0086/tlg014/tlg0086.tlg014.1st1K-grc1.xml", "audit_bekker": false}
+      ]
+    },
+    {
+      "vol": 5,
+      "dir": "vol05_biology",
+      "title_zh": "动物生理与生殖（四篇）",
+      "title_la": "Biologica Physiologica",
+      "works": [
+        {"id": "PA", "zh": "论动物部分", "grc": "Περὶ ζῴων μορίων", "la": "De Partibus Animalium", "bekker": "639a1--697b30", "auth": "", "source": "first1kgreek_tlg0086/tlg030/tlg0086.tlg030.1st1K-grc1.xml", "audit_bekker": false},
+        {"id": "MA", "zh": "论动物运动", "grc": "Περὶ ζῴων κινήσεως", "la": "De Motu Animalium", "bekker": "698a1--704b3", "auth": "", "source": "first1kgreek_tlg0086/tlg021/tlg0086.tlg021.1st1K-grc1.xml", "audit_bekker": false},
+        {"id": "IA", "zh": "论动物行进", "grc": "Περὶ πορείας ζῴων", "la": "De Incessu Animalium", "bekker": "704a4--714b23", "auth": "", "source": "first1kgreek_tlg0086/tlg015/tlg0086.tlg015.1st1K-grc1.xml", "audit_bekker": false},
+        {"id": "GA", "zh": "论动物生成", "grc": "Περὶ ζῴων γενέσεως", "la": "De Generatione Animalium", "bekker": "715a1--789b20", "auth": "", "source": "first1kgreek_tlg0086/tlg012/tlg0086.tlg012.1st1K-grc1.xml", "audit_bekker": false}
+      ]
+    },
+    {
+      "vol": 6,
+      "dir": "vol06_opuscula_problemata",
+      "title_zh": "自然与力学小品及《问题集》（九篇）",
+      "title_la": "Opuscula et Problemata",
+      "works": [
+        {"id": "Col", "zh": "论颜色", "grc": "Περὶ χρωμάτων", "la": "De Coloribus", "bekker": "791a1--799b20", "auth": "**", "source": "first1kgreek_tlg0086/tlg007/tlg0086.tlg007.1st1K-grc1.xml", "audit_bekker": false},
+        {"id": "Aud", "zh": "论声音", "grc": "Περὶ ἀκουστῶν", "la": "De Audibilibus", "bekker": "800a1--804b39", "auth": "**", "source": "first1kgreek_tlg0086/tlg004/tlg0086.tlg004.1st1K-grc1.xml", "audit_bekker": false},
+        {"id": "Physiog", "zh": "体相学", "grc": "Φυσιογνωμονικά", "la": "Physiognomonica", "bekker": "805a1--814b9", "auth": "**", "source": "first1kgreek_tlg0086/tlg032/tlg0086.tlg032.1st1K-grc1.xml", "audit_bekker": false},
+        {"id": "Plant", "zh": "论植物", "grc": "Περὶ φυτῶν", "la": "De Plantis", "bekker": "815a10--830b4", "auth": "**", "source": "first1kgreek_tlg0086/tlg039/tlg0086.tlg039.1st1K-grc1.xml", "audit_bekker": false},
+        {"id": "Mir", "zh": "奇闻录", "grc": "Περὶ θαυμασίων ἀκουσμάτων", "la": "De Mirabilibus Auscultationibus", "bekker": "830a5--847b10", "auth": "**", "source": "first1kgreek_tlg0086/tlg027/tlg0086.tlg027.1st1K-grc1.xml", "audit_bekker": false},
+        {"id": "Mech", "zh": "力学问题", "grc": "Μηχανικά", "la": "Mechanica", "bekker": "847a11--858b31", "auth": "**", "source": "first1kgreek_tlg0086/tlg023/tlg0086.tlg023.1st1K-grc1.xml", "audit_bekker": false},
+        {"id": "Prob", "zh": "问题集", "grc": "Προβλήματα", "la": "Problemata", "bekker": "859a1--967b27", "auth": "**", "source": "first1kgreek_tlg0086/tlg036/tlg0086.tlg036.1st1K-grc1.xml", "audit_bekker": false},
+        {"id": "LI", "zh": "论不可分线", "grc": "Περὶ ἀτόμων γραμμῶν", "la": "De Lineis Insecabilibus", "bekker": "968a1--972b33", "auth": "**", "source": "first1kgreek_tlg0086/tlg019/tlg0086.tlg019.1st1K-grc1.xml", "audit_bekker": false},
+        {"id": "VS", "zh": "论风的方位与名称", "grc": "Ἀνέμων θέσεις καὶ προσηγορίαι", "la": "Ventorum Situs et Cognomina", "bekker": "973a1--973b25", "auth": "**", "source": "first1kgreek_tlg0086/tlg046/tlg0086.tlg046.1st1K-grc1.xml", "audit_bekker": false}
+      ]
+    },
+    {
+      "vol": 7,
+      "dir": "vol07_metaphysics",
+      "title_zh": "形而上学与埃利亚学派辨难（二篇）",
+      "title_la": "Metaphysica et De MXG",
+      "works": [
+        {"id": "MXG", "zh": "论麦里梭、色诺芬尼与高尔吉亚", "grc": "Περὶ Μελίσσου, Ξενοφάνους, Γοργίου", "la": "De Melisso, Xenophane, Gorgia", "bekker": "974a2--980b21", "auth": "**", "source": "first1kgreek_tlg0086/tlg047/tlg0086.tlg047.1st1K-grc1.xml", "audit_bekker": false},
+        {"id": "Met", "zh": "形而上学", "grc": "Τὰ μετὰ τὰ φυσικά", "la": "Metaphysica", "bekker": "980a21--1093b29", "auth": "", "source": "perseus_tlg0086/tlg025/tlg0086.tlg025.perseus-grc2.xml", "audit_bekker": true}
+      ]
+    },
+    {
+      "vol": 8,
+      "dir": "vol08_ethics",
+      "title_zh": "伦理学四篇",
+      "title_la": "Ethica",
+      "works": [
+        {"id": "EN", "zh": "尼各马可伦理学", "grc": "Ἠθικὰ Νικομάχεια", "la": "Ethica Nicomachea", "bekker": "1094a1--1181b23", "auth": "", "source": "perseus_tlg0086/tlg010/tlg0086.tlg010.perseus-grc2.xml", "audit_bekker": false},
+        {"id": "MM", "zh": "大伦理学", "grc": "Ἠθικὰ μεγάλα", "la": "Magna Moralia", "bekker": "1181a24--1213b30", "auth": "*", "source": "first1kgreek_tlg0086/tlg022/tlg0086.tlg022.1st1K-grc1.xml", "audit_bekker": false},
+        {"id": "EE", "zh": "欧德摩斯伦理学", "grc": "Ἠθικὰ Εὐδήμεια", "la": "Ethica Eudemia", "bekker": "1214a1--1249b25", "auth": "", "source": "perseus_tlg0086/tlg009/tlg0086.tlg009.perseus-grc2.xml", "audit_bekker": false},
+        {"id": "VV", "zh": "论德性与恶习", "grc": "Περὶ ἀρετῶν καὶ κακιῶν", "la": "De Virtutibus et Vitiis", "bekker": "1249a26--1251b37", "auth": "**", "source": "perseus_tlg0086/tlg045/tlg0086.tlg045.perseus-grc2.xml", "audit_bekker": false}
+      ]
+    },
+    {
+      "vol": 9,
+      "dir": "vol09_politics_poetics",
+      "title_zh": "政治、家政、修辞与诗学（五篇）",
+      "title_la": "Politica, Oeconomica, Rhetorica, Poetica",
+      "works": [
+        {"id": "Pol", "zh": "政治学", "grc": "Πολιτικά", "la": "Politica", "bekker": "1252a1--1342b34", "auth": "", "source": "perseus_tlg0086/tlg035/tlg0086.tlg035.perseus-grc2.xml", "audit_bekker": true},
+        {"id": "Oec", "zh": "家政学", "grc": "Οἰκονομικά", "la": "Oeconomica", "bekker": "1343a1--1353b27", "auth": "**", "source": "perseus_tlg0086/tlg029/tlg0086.tlg029.perseus-grc2.xml", "latin_book3": "01_bekker_1831_1870_critical_edition/Bekker_1831_Aristotelis_Opera_Vol3_Latine_djvu.txt", "audit_bekker": true},
+        {"id": "Rhet", "zh": "修辞学", "grc": "Τέχνη ῥητορική", "la": "Ars Rhetorica", "bekker": "1354a1--1420a8", "auth": "", "source": "perseus_tlg0086/tlg038/tlg0086.tlg038.perseus-grc2.xml", "audit_bekker": true},
+        {"id": "RhetAlex", "zh": "致亚历山大修辞学", "grc": "Ῥητορικὴ πρὸς Ἀλέξανδρον", "la": "Rhetorica ad Alexandrum", "bekker": "1420a5--1447b7", "auth": "**", "source": "wikisource_el_supplement/Rhetorica_ad_Alexandrum_1420a-1447b_el_wikisource.txt", "audit_bekker": false},
+        {"id": "Poet", "zh": "诗学", "grc": "Περὶ ποιητικῆς", "la": "De Arte Poetica", "bekker": "1447a8--1462b19", "auth": "", "source": "perseus_tlg0086/tlg034/tlg0086.tlg034.digicorpus-grc2.xml", "audit_bekker": false}
+      ]
+    },
+    {
+      "vol": 10,
+      "dir": "vol10_athpol_fragments",
+      "title_zh": "雅典政制、残篇与古代注疏精选",
+      "title_la": "Athenaion Politeia, Fragmenta et Scholia Selecta",
+      "works": [
+        {"id": "AthPol", "zh": "雅典政制", "grc": "Ἀθηναίων πολιτεία", "la": "Athenaion Politeia", "bekker": "1891 纸草出土，69 章", "auth": "", "source": "first1kgreek_tlg0086/tlg003/tlg0086.tlg003.1st1K-grc1.xml", "audit_bekker": false},
+        {"id": "Frag", "zh": "残篇（罗斯三版 R³）", "grc": "Ἀποσπάσματα", "la": "Fragmenta (Rose³)", "bekker": "Bekker V 1463--1589 / R³ 1--681", "auth": "", "source": "01_bekker_1831_1870_critical_edition/Rose_1886_Aristotelis_Fragmenta_Teubner_R3.pdf", "audit_bekker": false},
+        {"id": "Epist", "zh": "书信集", "grc": "Ἐπιστολαί", "la": "Epistulae", "bekker": "Hercher 1873", "auth": "**", "source": "first1kgreek_tlg0086/tlg011/tlg0086.tlg011.1st1K-grc1.xml", "audit_bekker": false},
+        {"id": "Div", "zh": "亚里士多德分类录", "grc": "Διαιρέσεις", "la": "Divisiones Aristoteleae", "bekker": "Mutschmann 1906", "auth": "**", "source": "first1kgreek_tlg0086/tlg048/tlg0086.tlg048.1st1K-grc1.xml", "audit_bekker": false},
+        {"id": "CAG", "zh": "古代希腊注疏精选（波菲利、亚历山大、辛普利丘、菲洛波诺斯）", "grc": "Ὑπομνήματα εἰς Ἀριστοτέλην", "la": "Commentaria in Aristotelem Graeca Selecta", "bekker": "CAG 1882--1909", "auth": "", "source": "05_ancient_commentaries_cag_and_lexica/first1kgreek_cag_tei_xml", "audit_bekker": false}
+      ]
+    }
+  ]
+}

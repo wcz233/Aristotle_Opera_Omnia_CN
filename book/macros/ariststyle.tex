@@ -1,0 +1,332 @@
+% =============================================================================
+% book/macros/ariststyle.tex
+% 《亚里士多德全集》（Corpus Aristotelicum 十卷全本）现代学术全译注本排版样式
+% 适配 XeLaTeX + ctexbook (fontset=none)，Windows TeX Live 2024 零告警字体栈
+% =============================================================================
+
+% ---- 版面几何（右侧预留 2.05cm 边栏放置贝克尔页栏行号边注） ----
+\usepackage[
+  a4paper,
+  top=2.35cm,
+  bottom=2.35cm,
+  left=2.35cm,
+  right=2.95cm,
+  headheight=21pt,
+  marginparwidth=2.05cm,
+  marginparsep=0.25cm
+]{geometry}
+
+% ---- Windows 零告警中文字体栈（兼容所有 PDF 阅读器与 ToUnicode CMap） ----
+\setCJKmainfont{SimSun}[
+  BoldFont=SimHei,
+  ItalicFont=KaiTi,
+  BoldItalicFont=KaiTi
+]
+\setCJKsansfont{SimHei}[
+  AutoFakeBold=1.5,
+  ItalicFont=KaiTi,
+  BoldItalicFont=KaiTi
+]
+\setCJKmonofont{FangSong}[
+  BoldFont=SimHei,
+  ItalicFont=KaiTi,
+  BoldItalicFont=KaiTi
+]
+\setCJKfamilyfont{zhsong}{SimSun}[BoldFont=SimHei]
+\setCJKfamilyfont{zhhei}{SimHei}[AutoFakeBold=1.5]
+\setCJKfamilyfont{zhkai}{KaiTi}[BoldFont=SimHei]
+\setCJKfamilyfont{zhfs}{FangSong}[BoldFont=SimHei]
+
+\newcommand{\songti}{\CJKfamily{zhsong}}
+\newcommand{\heiti}{\CJKfamily{zhhei}}
+\newcommand{\kaishu}{\CJKfamily{zhkai}}
+\newcommand{\fangsong}{\CJKfamily{zhfs}}
+
+% ---- 西文与多音符古希腊文字体 ----
+\setmainfont{Libertinus Serif}
+\newfontfamily\greekfont{Gentium Plus}[Scale=0.98]
+
+% ---- 核心数学、表格、绘图、框体与超链接宏包 ----
+\usepackage{amsmath, amssymb, amsthm, mathtools, stmaryrd}
+\usepackage{booktabs, array, multirow, longtable, tabularx}
+\usepackage{enumitem}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{tikz}
+\usetikzlibrary{
+  calc,
+  intersections,
+  angles,
+  quotes,
+  arrows.meta,
+  decorations.markings,
+  patterns,
+  positioning,
+  backgrounds,
+  shapes.geometric
+}
+\usepackage{fancyhdr}
+\usepackage{marginnote}
+\usepackage{seqsplit}
+\usepackage{xcolor}
+\usepackage{etoolbox}
+\usepackage{needspace}
+\usepackage{chngcntr}
+\usepackage[most]{tcolorbox}
+\usepackage[
+  unicode,
+  colorlinks=true,
+  linkcolor=aristnavy,
+  citecolor=aristteal,
+  urlcolor=aristnavy,
+  bookmarks=true,
+  bookmarksnumbered=true,
+  bookmarksopen=true,
+  bookmarksopenlevel=2,
+  pdfauthor={亚里士多德 (Aristotle of Stagira)},
+  pdftitle={亚里士多德全集（Corpus Aristotelicum）——人类公有原典现代译注本}
+]{hyperref}
+\pdfstringdefDisableCommands{\def\grk#1{#1}\def\greek#1{#1}\def\lat#1{#1}\def\bekkertag#1{[#1]}}
+\makeatletter
+\renewcommand{\@pnumwidth}{2.3em}
+\renewcommand{\@tocrmarg}{3.1em}
+\makeatother
+
+\allowdisplaybreaks[2]
+\emergencystretch=2.5em
+\linespread{1.24}
+\let\cleardoublepage\clearpage
+
+% ---- 学术配色体系（雅典深靛 + 吕克昂青灰 + 古注暖铜，黑白打印清晰） ----
+\definecolor{aristnavy}{RGB}{24, 52, 86}
+\definecolor{aristteal}{RGB}{30, 90, 94}
+\definecolor{aristbronze}{RGB}{126, 84, 42}
+\definecolor{aristcrimson}{RGB}{136, 46, 46}
+\definecolor{aristgray}{gray}{0.44}
+\definecolor{aristrule}{RGB}{192, 198, 206}
+\definecolor{aristintrobg}{RGB}{246, 248, 252}
+\definecolor{aristphilbg}{RGB}{243, 249, 250}
+\definecolor{aristcagbg}{RGB}{252, 249, 242}
+\definecolor{aristprivbg}{RGB}{253, 246, 246}
+\definecolor{aristerrata}{RGB}{148, 70, 18}
+
+\renewcommand*{\marginfont}{\scriptsize\sffamily\color{aristgray}}
+
+% ---- 图表标题与列表样式 ----
+\captionsetup{
+  font=small,
+  labelfont=bf,
+  labelsep=quad,
+  justification=centering,
+  hypcap=false
+}
+\setlist[enumerate]{itemsep=0.2em, topsep=0.28em, parsep=0pt}
+\setlist[itemize]{itemsep=0.2em, topsep=0.28em, parsep=0pt}
+
+% ---- TikZ 逻辑、力学、几何与生物示意图统一样式 ----
+\tikzset{
+  aristdiag/.style={line cap=round, line join=round, >=Stealth},
+  mainline/.style={line width=0.85pt, black},
+  accentline/.style={line width=1.05pt, aristnavy},
+  tealline/.style={line width=0.95pt, aristteal},
+  auxline/.style={line width=0.55pt, dashed, black!60},
+  logicbox/.style={draw=aristnavy, fill=aristintrobg, rounded corners=2pt, inner sep=5pt, font=\small, align=center},
+  termnode/.style={draw=aristnavy, fill=white, circle, minimum size=18pt, inner sep=1pt, font=\small\bfseries},
+  areafill/.style={fill=aristnavy!10, draw=aristnavy!80, line width=0.68pt},
+  altfill/.style={fill=aristbronze!13, draw=aristbronze!80, line width=0.68pt},
+  pt/.style={fill=black, circle, inner sep=1.1pt},
+  lbl/.style={font=\small}
+}
+
+% ---- 卷 / 篇 / 卷次 / 章 层级样式 ----
+\renewcommand{\theHpart}{\arabic{part}}
+\renewcommand{\theHchapter}{\arabic{part}.\arabic{chapter}}
+\renewcommand{\theHsection}{\arabic{part}.\arabic{chapter}.\arabic{section}}
+\renewcommand{\theHsubsection}{\arabic{part}.\arabic{chapter}.\arabic{section}.\arabic{subsection}}
+
+\ctexset{
+  part = {
+    name = {第, 卷},
+    number = \chinese{part},
+    format = \centering\heiti\Huge\bfseries\color{aristnavy},
+    aftername = \quad
+  },
+  chapter = {
+    name = {},
+    number = {},
+    format = \centering\heiti\LARGE\bfseries\color{aristnavy},
+    aftername = {},
+    beforeskip = 0.75\baselineskip,
+    afterskip = 0.55\baselineskip
+  },
+  section = {
+    name = {},
+    number = {},
+    format = \raggedright\heiti\large\bfseries\color{aristnavy},
+    aftername = {},
+    beforeskip = 0.95\baselineskip,
+    afterskip = 0.42\baselineskip
+  },
+  subsection = {
+    name = {},
+    number = {},
+    format = \raggedright\heiti\normalsize\bfseries\color{aristteal},
+    aftername = {},
+    beforeskip = 0.65\baselineskip,
+    afterskip = 0.28\baselineskip
+  }
+}
+
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{1}
+
+% ---- 页眉页脚 ----
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\kaishu\color{aristgray}\leftmark}
+\fancyhead[R]{\small\kaishu\color{aristgray}\rightmark}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{aristrule}\leaders\hrule height \headrulewidth\hfill}}
+\renewcommand{\footrulewidth}{0pt}
+\renewcommand{\chaptermark}[1]{\markboth{#1}{}}
+\renewcommand{\sectionmark}[1]{\markright{#1}}
+
+\fancypagestyle{plain}{%
+  \fancyhf{}
+  \fancyfoot[C]{\small\thepage}
+  \renewcommand{\headrulewidth}{0pt}
+}
+
+% ---- 加载语义符号宏 ----
+\input{macros/aristsymbols.tex}
+
+% =============================================================================
+% 《亚里士多德全集》专属著作、卷章、问题条目、残篇与分层注疏环境
+% =============================================================================
+
+% 单篇著作起始页头：
+% \aristwork{Cat}{范畴篇}{Κατηγορίαι}{Categoriae}{1a1--15b33}{}
+\newcommand{\aristwork}[6]{%
+  \chapter[#2\ifstrempty{#6}{}{ #6}]{#2\ifstrempty{#6}{}{\,{\normalsize\color{aristbronze}#6}}}%
+  \aristanchor{#1}%
+  \vspace{-0.35\baselineskip}%
+  {\centering
+    {\normalsize\grk{#3}}\quad$\cdot$\quad{\normalsize\itshape #4}\\[0.22\baselineskip]
+    {\footnotesize\sffamily\color{aristgray}规范简称：#1\quad$\cdot$\quad 贝克尔页码：#5\ifstrempty{#6}{}{\quad$\cdot$\quad 真伪标识：#6}}%
+  \par}%
+  \vspace{0.55\baselineskip}%
+}
+
+% 著作导言与版本底本提要框
+\newcommand{\workintrobox}[1]{%
+  \begin{tcolorbox}[
+    enhanced,
+    breakable,
+    colback=aristintrobg,
+    colframe=aristrule,
+    boxrule=0.5pt,
+    borderline west={2.5pt}{0pt}{aristnavy},
+    arc=1.5pt,
+    left=8pt, right=8pt, top=5pt, bottom=5pt,
+    before skip=4pt, after skip=8pt
+  ]
+  \small #1
+  \end{tcolorbox}
+}
+
+% 卷首（多卷著作内分卷，如《形而上学》卷一 [Α]）
+% \aristbook{Met.A}{卷一（Α）}{980a21--993a27}
+\newcommand{\aristbook}[3]{%
+  \section[#2]{#2\hfill{\scriptsize\sffamily\color{aristgray}[\detokenize{#1}\ifstrempty{#3}{}{ $\cdot$ #3}]}}%
+  \aristanchor{#1}%
+}
+
+% 章节标题（单卷著作的章，或多卷著作的卷内章）
+% \aristchap{Cat.1}{第 1 章}{1a1--1a15}
+\newcommand{\aristchap}[3]{%
+  \par\needspace{4\baselineskip}\addvspace{0.75\baselineskip}%
+  \aristanchor{#1}%
+  \noindent{\heiti\normalsize\bfseries\color{aristnavy}#2}%
+  \hfill{\scriptsize\sffamily\color{aristgray}[\detokenize{#1}\ifstrempty{#3}{}{ $\cdot$ #3}]}%
+  \par\nopagebreak\vspace{0.18\baselineskip}%
+  \noindent\textcolor{aristnavy!35}{\rule{\linewidth}{0.5pt}}%
+  \par\nopagebreak\vspace{0.28\baselineskip}%
+}
+
+% 《力学问题》《问题集》《奇闻录》独立问题/条目环境
+% \aristproblem{Mech.1}{问题 1}{848b1--849a1}{为什么较大的天平比更小的天平更精确？}
+\newcommand{\aristproblem}[4]{%
+  \par\needspace{4\baselineskip}\addvspace{0.65\baselineskip}%
+  \aristanchor{#1}%
+  \noindent{\heiti\normalsize\bfseries\color{aristnavy}#2}%
+  \ifstrempty{#4}{}{\hspace{0.5em}\textbf{#4}}%
+  \hfill{\scriptsize\sffamily\color{aristgray}[#1\ifstrempty{#3}{}{ $\cdot$ #3}]}%
+  \par\nopagebreak\vspace{0.2\baselineskip}%
+}
+
+% 《残篇》Rose³ 独立条目宏
+% \aristfrag{Frag.R3.50}{残篇 50}{Stob. Flor. 95.21}{劝勉篇}
+\newcommand{\aristfrag}[4]{%
+  \par\needspace{3\baselineskip}\addvspace{0.55\baselineskip}%
+  \aristanchor{#1}%
+  \noindent{\heiti\normalsize\bfseries\color{aristnavy}#2}%
+  \hspace{0.45em}{\footnotesize\sffamily\color{aristteal}#3}%
+  \hfill{\scriptsize\sffamily\color{aristgray}[#1\ifstrempty{#4}{}{ $\cdot$ #4}]}%
+  \par\nopagebreak\vspace{0.18\baselineskip}%
+}
+
+% 现代哲学与逻辑阐释旁注盒（不混入古希腊原典直译正文）
+\newtcolorbox{philnote}[1][哲学与文本阐释]{%
+  breakable,
+  enhanced,
+  colback=aristphilbg,
+  colframe=aristteal,
+  coltitle=white,
+  fonttitle=\heiti\small\bfseries,
+  fontupper=\small,
+  before upper=\captionsetup{hypcap=false},
+  title={#1},
+  boxrule=0.6pt,
+  leftrule=2.2pt,
+  arc=2pt,
+  top=5pt, bottom=5pt, left=8pt, right=8pt,
+  before skip=5pt, after skip=7pt
+}
+
+% 古代希腊注疏选要盒（CAG 1882--1909 全球公有领域原典直译）
+\newtcolorbox{cagbox}[1][古代注疏选要（CAG）]{%
+  breakable,
+  enhanced,
+  colback=aristcagbg,
+  colframe=aristbronze,
+  coltitle=white,
+  fonttitle=\heiti\small\bfseries,
+  fontupper=\small,
+  before upper=\captionsetup{hypcap=false},
+  title={#1},
+  boxrule=0.6pt,
+  leftrule=2.2pt,
+  arc=2pt,
+  top=5pt, bottom=5pt, left=8pt, right=8pt,
+  before skip=5pt, after skip=7pt
+}
+
+% 受现代版权保护西文译注比勘盒（仅限 copyrighted_chapters/，绝不进入人类公有版）
+\newtcolorbox{privatenote}[1][现代西文译注比勘笔记（仅限本地私用）]{%
+  breakable,
+  enhanced,
+  colback=aristprivbg,
+  colframe=aristcrimson,
+  coltitle=white,
+  fonttitle=\heiti\small\bfseries,
+  fontupper=\small,
+  before upper=\captionsetup{hypcap=false},
+  title={#1},
+  boxrule=0.6pt,
+  leftrule=2.2pt,
+  arc=2pt,
+  top=5pt, bottom=5pt, left=8pt, right=8pt,
+  before skip=5pt, after skip=7pt
+}
