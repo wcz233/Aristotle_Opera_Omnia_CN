@@ -1,5 +1,7 @@
 # 《亚里士多德全集》中文译注本
 
+[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](LICENSE)
+
 *Ἀριστοτέλους Ἅπαντα · Aristotelis Opera · Corpus Aristotelicum*
 
 **[下载十卷合订本 PDF](https://raw.githubusercontent.com/wcz233/Aristotle_Opera_Omnia_CN/main/book/Aristotle_Complete_Works_PublicDomain.pdf)**（3,045 页，20.4 MiB）　·　[查看合订本文件](./book/Aristotle_Complete_Works_PublicDomain.pdf)　·　[编纂与校订路线](./ROADMAP.md)
@@ -47,3 +49,7 @@ xelatex -interaction=nonstopmode -halt-on-error -output-directory=tmp_build main
 ```
 
 合订本输出到 `book/tmp_build/main_public_domain.pdf`。编译单卷时，将两条命令末尾的 `main_public_domain.tex` 换成表中对应的入口文件。
+
+## 许可证
+
+本仓库中的中文译注、LaTeX 源码、TikZ 插图、数据表和脚本等原创内容采用 [MIT + NO CLAUDE License (MITNC-1.0)](LICENSE)（`LicenseRef-MITNC-1.0`）。历史原典底本仍属公有领域。
